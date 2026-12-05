@@ -14,8 +14,10 @@ function ReportEntries() {
   const [marks, setMarks] = useState(78)
   const [message, setMessage] = useState('')
   const [tone, setTone] = useState('ok')
+  const [searched, setSearched] = useState(false)
 
   useEffect(() => {
+    loadHistory('JS-2024-0112')
     api.get('/api/assessments/by-status', { params: { status: 'GRADED' } })
       .then((response) => setAssessments(response.data))
       .catch((error) => show(errorMessage(error, 'Could not load graded assessments'), 'bad'))
@@ -26,16 +28,23 @@ function ReportEntries() {
     setTone(nextTone)
   }
 
-  async function search(event) {
-    event.preventDefault()
+  async function loadHistory(number, announce = true) {
     try {
-      const response = await api.get(`/api/report-entries/pupil/${encodeURIComponent(admissionNumber)}`)
+      const response = await api.get(`/api/report-entries/pupil/${encodeURIComponent(number)}`)
       setEntries(response.data)
-      const count = response.data.length
-      show(`${count} report ${count === 1 ? 'entry' : 'entries'}`, 'ok')
+      setSearched(true)
+      if (announce) {
+        const count = response.data.length
+        show(`${count} report ${count === 1 ? 'entry' : 'entries'}`, 'ok')
+      }
     } catch (error) {
       show(errorMessage(error, 'Could not load report entries'), 'bad')
     }
+  }
+
+  function search(event) {
+    event.preventDefault()
+    loadHistory(admissionNumber)
   }
 
   async function save(event) {
@@ -50,8 +59,7 @@ function ReportEntries() {
       setCompetence('')
       setComment('')
       if (admissionNumber.trim() !== '') {
-        const listed = await api.get(`/api/report-entries/pupil/${encodeURIComponent(admissionNumber)}`)
-        setEntries(listed.data)
+        await loadHistory(admissionNumber, false)
       }
     } catch (error) {
       show(errorMessage(error, 'Report entry was not saved'), 'bad')
@@ -125,7 +133,7 @@ function ReportEntries() {
                 </td>
               </tr>
             ))}
-            {entries.length === 0 && (
+            {searched && entries.length === 0 && (
               <tr><td className="border-4 border-navy px-3 py-3 font-bold" colSpan="6">No report entries found</td></tr>
             )}
           </tbody>
