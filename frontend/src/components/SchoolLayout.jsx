@@ -18,7 +18,7 @@ function SchoolLayout({ children }) {
           <img
             src="/jericho-logo.png"
             alt="Jericho School"
-            className="h-16 w-16 border-4 border-sun bg-black object-contain shadow-[4px_4px_0_0_#ffc300]"
+            className="h-16 w-16 border-4 border-sun bg-transparent object-contain shadow-[4px_4px_0_0_#ffc300]"
           />
           <div>
             <p className="text-lg font-black uppercase leading-tight">Jericho School</p>
