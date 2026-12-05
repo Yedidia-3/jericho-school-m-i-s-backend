@@ -3,6 +3,7 @@ import { NavLink } from 'react-router'
 const links = [
   { to: '/', label: 'Dashboard' },
   { to: '/pupils', label: 'Pupils' },
+  { to: '/teachers', label: 'Teachers' },
 ]
 
 function SchoolLayout({ children }) {
