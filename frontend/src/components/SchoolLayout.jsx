@@ -6,6 +6,7 @@ const links = [
   { to: '/teachers', label: 'Teachers' },
   { to: '/subjects', label: 'Subjects' },
   { to: '/classrooms', label: 'Classrooms' },
+  { to: '/assessments', label: 'Assessments' },
 ]
 
 function SchoolLayout({ children }) {

@@ -4,6 +4,7 @@ import Pupils from './components/Pupils'
 import Teachers from './components/Teachers'
 import Subjects from './components/Subjects'
 import Classrooms from './components/Classrooms'
+import Assessments from './components/Assessments'
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
       <Route path="/teachers" element={<Teachers />} />
       <Route path="/subjects" element={<Subjects />} />
       <Route path="/classrooms" element={<Classrooms />} />
+      <Route path="/assessments" element={<Assessments />} />
     </Routes>
   )
 }
